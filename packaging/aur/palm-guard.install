@@ -1,0 +1,27 @@
+_etc_plugin=/etc/libinput/plugins/50-palm-guard.lua
+
+post_install() {
+  echo ":: Palm Guard: the default plugin is installed in /usr/lib/libinput/plugins."
+  echo "   Log out and back in to load it (libinput reads plugins when Niri starts)."
+  echo ":: To tune it, open Palm Guard, adjust the zones, click 'Save Plugin' and"
+  echo "   run the commands it shows. Your copy goes to $_etc_plugin."
+}
+
+post_upgrade() {
+  echo ":: Palm Guard: log out and back in to load the updated plugin."
+  if [ -e "$_etc_plugin" ]; then
+    echo ":: You have a tuned plugin in $_etc_plugin. Open Palm Guard and click"
+    echo "   'Save Plugin' to regenerate it with this version, then reinstall it."
+  fi
+}
+
+post_remove() {
+  # the tuned copy was installed by hand, so pacman doesn't own it
+  if [ -e "$_etc_plugin" ]; then
+    rm -f "$_etc_plugin"
+    echo ":: Palm Guard: removed $_etc_plugin"
+  fi
+  rmdir --ignore-fail-on-non-empty /etc/libinput/plugins /etc/libinput 2>/dev/null || true
+  echo ":: Palm Guard: log out and back in to unload the plugin."
+  echo "   Your settings stay in ~/.config/palm-guard."
+}

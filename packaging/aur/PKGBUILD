@@ -1,0 +1,26 @@
+# Maintainer: Mahdi Dibaiee
+
+pkgname=palm-guard
+_repo=libinput-plugin-palm-guard
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Touchpad palm rejection that keeps tap-to-click: a libinput plugin with a GTK configurator and live touch view"
+arch=('any')
+url="https://github.com/mdibaiee/$_repo"
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'libinput>=1.30')
+checkdepends=('lua')
+install=palm-guard.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# after tagging v$pkgver on GitHub, run updpkgsums to fill this in
+sha256sums=('SKIP')
+
+check() {
+  cd "$_repo-$pkgver"
+  make check
+}
+
+package() {
+  cd "$_repo-$pkgver"
+  make DESTDIR="$pkgdir" PREFIX=/usr install
+}

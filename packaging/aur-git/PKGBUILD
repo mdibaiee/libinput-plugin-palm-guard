@@ -1,0 +1,36 @@
+# Maintainer: Mahdi Dibaiee
+
+# Builds the latest commit on main. For tagged releases see ../aur/PKGBUILD.
+pkgname=palm-guard-git
+_repo=libinput-plugin-palm-guard
+pkgver=0.1.0.r0.g0000000
+pkgrel=1
+pkgdesc="Touchpad palm rejection that keeps tap-to-click: a libinput plugin with a GTK configurator and live touch view (git)"
+arch=('any')
+url="https://github.com/mdibaiee/$_repo"
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'libinput>=1.30')
+makedepends=('git')
+checkdepends=('lua')
+provides=('palm-guard')
+conflicts=('palm-guard')
+install=palm-guard.install
+source=("$_repo::git+$url.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  local ver
+  ver=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' palm_guard/__init__.py)
+  printf '%s.r%s.g%s' "$ver" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+check() {
+  cd "$_repo"
+  make check
+}
+
+package() {
+  cd "$_repo"
+  make DESTDIR="$pkgdir" PREFIX=/usr install
+}

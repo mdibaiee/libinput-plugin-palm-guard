@@ -1,0 +1,21 @@
+pkgbase = palm-guard-git
+	pkgdesc = Touchpad palm rejection that keeps tap-to-click: a libinput plugin with a GTK configurator and live touch view (git)
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/mdibaiee/libinput-plugin-palm-guard
+	install = palm-guard.install
+	arch = any
+	license = MIT
+	checkdepends = lua
+	makedepends = git
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = libinput>=1.30
+	provides = palm-guard
+	conflicts = palm-guard
+	source = libinput-plugin-palm-guard::git+https://github.com/mdibaiee/libinput-plugin-palm-guard.git#branch=main
+	sha256sums = SKIP
+
+pkgname = palm-guard-git

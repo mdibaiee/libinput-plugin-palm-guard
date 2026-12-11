@@ -1,0 +1,4 @@
+# Palm Guard: let the user at the active seat read touchpads (not keyboards),
+# so the Palm Guard window can show live touches without root.
+# Must sort before 73-seat-late.rules, which turns the uaccess tag into an ACL.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHPAD}=="1", TAG+="uaccess"

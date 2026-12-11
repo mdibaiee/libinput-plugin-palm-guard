@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Palm Guard
+Comment=Tune touchpad palm rejection and see where your palms land
+Exec=palm-guard
+Icon=dev.palmguard.Configurator
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;
+Keywords=touchpad;trackpad;palm;libinput;tap;niri;
+StartupNotify=true
